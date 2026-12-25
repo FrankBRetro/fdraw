@@ -83,6 +83,11 @@ class Tests(App):
         for env in self.MODES:
             self.run_('expect A.FDR\nexpect FSheet\nshot a.ppm\nmenu View|Whole\nmenu View|Show the grid\nkey ^A\nshot b.ppm\nmenu View|Real\nmenu File|Paper\nexpect A4\nshot c.ppm\nkey Undo\nkey ^Q\n', 'A.FDR', **env)
 
+    def test_low(self):                         # ST low: everything can be reached
+        self.put('A.FDR', SAMPLE)
+        self.run_('expect A.FDR\nexpect Tools\nclick 24 44\ndrag 180 60 230 100\nshot a.ppm\nmenu View|Whole\nmenu File|Paper\nexpect A4\nexpect Cancel\nshot b.ppm\nkey Undo\nmenu View|Theme\nexpect Colours\nkey Undo\nkey ^S\nkey ^Q\n', 'A.FDR', EMU_LOW=1)
+        self.assertEqual(len(self.get('A.FDR').split('\n')), len(SAMPLE.split('\n')) + 1)
+
     def test_mouse(self):                       # the page begins at 145, 61 or so: only the sizes are looked at
         self.run_('expect Untitled\nclick 92 57\ndrag 200 100 306 206\nclick 24 57\nclick 250 150\nshot a.ppm\nkey ^S\nkey Esc\ntype M.FDR\nkey Return\nexpect M.FDR\nkey ^Q\n')
         k, g, x0, y0, x1, y1, *rest = self.get('M.FDR').split('\n')[1].split()
@@ -153,6 +158,12 @@ class Tests(App):
         os.remove(os.path.join(self.d, 'CLIPBRD/SCRAP.GEM'))
         self.put('CLIPBRD/SCRAP.TXT', 'First line\nSecond line\n')
         self.run_('key ^V\nexpect First line\nexpect Second line\n' + LEAVE)
+
+    def test_address(self):                     # from FContact, or what stands for it
+        self.put('PEER.TXT', 'FIND ann\t0\t2 Ann Smith|5 Joanna Bell\nADDRESS 5\t0\tJoanna Bell|1 Low Road|Leith\n')
+        out = self.run_('menu Edit|Address\ntype ann\nkey Return\nkey Down\nkey Return\nexpect Joanna Bell\nexpect 1 Low Road\nexpect Leith\n' + LEAVE, EMU_REXX=1, EMU_PEER='FCONTACT')
+        self.assertIn('ASKED ADDRESS 5', out)
+        self.run_('menu Edit|Address\ntype ann\nkey Return\nexpect be asked\nkey Return\nkey ^Q\n', EMU_REXX=1)
 
     def test_pictures(self):
         shutil.copy(os.path.join(os.path.dirname(PRG), 'OVL.IMG'), os.path.join(self.d, 'P.IMG'))

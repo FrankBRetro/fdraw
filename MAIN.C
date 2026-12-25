@@ -1,6 +1,7 @@
 /* FDraw: the windows, the mouse, the menus.
  * Copyright (c) 2026 Francis C Bullen. SPDX-License-Identifier: MIT (see LICENSE) */
 #include "FDRAW.H"
+#include <contact.h>
 
 enum { T_SELECT, T_LINE, T_BOX, T_ROUND, T_OVAL, T_POLY, T_FREE, T_TEXT };
 int tool;
@@ -101,7 +102,8 @@ void page_open(FORM *f, CONTROL *c)
     size_page(f);
     doc_step(f, 16, 16);
     wind_rect(0, WF_WORKXYWH, &r);
-    w = r.w < 500 ? 0 : w;
+    w = setting_number("tools", 1) ? w : 0;
+    n = r.w < 500 ? 0 : n;                      /* ST low: no room to put them one below the other */
     form_place(f, r.x + w + n % 4 * 2 * app_cw, r.y + n % 4 * app_ch, r.w - w - n % 4 * 2 * app_cw, r.h - n % 4 * app_ch);
     n++;
     if (first)
@@ -942,6 +944,32 @@ static void middle(FORM *p, int *x, int *y)
     *y = to_units(d, ay + h / 4);
 }
 
+/* a text for each line; t is changed for a moment */
+static void put_text(FORM *p, char *t)
+{
+    DRAWING *d = D_OF(p);
+    char *l = t;
+    int x, y, i;
+    middle(p, &x, &y);
+    remember(p);
+    choose_all(d, 0);
+    for (i = 0; *l && i < 30; i++)
+    {
+        int n = strcspn(l, "\r\n");
+        OBJ *o;
+        char was = l[n > 100 ? 100 : n];
+        l[n > 100 ? 100 : n] = 0;
+        if (n && (o = new_text(d, snapped(d, x), snapped(d, y) + i * look.size * 4, l)) != NULL)
+        {
+            o->chosen = 1;
+        }
+        l[n > 100 ? 100 : n] = was;
+        l += n;
+        l += *l == '\r';
+        l += *l == '\n';
+    }
+}
+
 void m_paste(FORM *f, CONTROL *c)
 {
     char *t, b[150], q[140];
@@ -982,24 +1010,7 @@ void m_paste(FORM *f, CONTROL *c)
     }
     else if ((t = clip_get("TXT", NULL)) != NULL)
     {
-        char *l = t;
-        remember(p);
-        choose_all(d, 0);
-        for (i = 0; *l && i < 30; i++)
-        {
-            int n = strcspn(l, "\r\n");
-            OBJ *o;
-            char was = l[n > 100 ? 100 : n];
-            l[n > 100 ? 100 : n] = 0;
-            if (n && (o = new_text(d, snapped(d, x), snapped(d, y) + i * look.size * 4, l)) != NULL)
-            {
-                o->chosen = 1;
-            }
-            l[n > 100 ? 100 : n] = was;
-            l += n;
-            l += *l == '\r';
-            l += *l == '\n';
-        }
+        put_text(p, t);
         free(t);
     }
     else
@@ -1007,6 +1018,20 @@ void m_paste(FORM *f, CONTROL *c)
         return;
     }
     after(p);
+}
+
+/* one from FContact */
+void m_address(FORM *f, CONTROL *c)
+{
+    char *t;
+    PAGE;
+    t = contact_address();
+    if (t)
+    {
+        put_text(p, t);
+        free(t);
+        after(p);
+    }
 }
 
 void m_twice(FORM *f, CONTROL *c)

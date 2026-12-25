@@ -34,6 +34,7 @@ menu "Edit"
  item "Cut\t^X" click=m_cut
  item "Copy\t^C" click=m_copy
  item "Paste\t^V" click=m_paste
+ item "Address..." click=m_address
  item "Twice\t^T" click=m_twice
  item "Delete\tDel" click=m_delete
  line
@@ -67,7 +68,9 @@ menu "View"
  item "Show the grid" click=m_grid
  line
  item "Tools" checked click=m_tools
-menu "Window"
+ line
  item "Next\t^W" click=win_menu_next
  item "Tile" click=win_menu_tile
  item "Cascade" click=win_menu_cascade
+ line
+ item "Theme..." click=theme_choose

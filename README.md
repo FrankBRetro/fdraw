@@ -1,7 +1,7 @@
 # FDraw
 
 A drawing program for the Atari ST, STE, TT and Falcon: lines, boxes, ovals, polygons, texts and pictures that stay things, which can be moved, changed and
-grouped, and are printed as sharp as the printer can. It runs in GEM windows under TOS, MultiTOS and the like, with 80 columns or more, and was made with SpIDE,
+grouped, and are printed as sharp as the printer can. It runs in GEM windows under TOS, MultiTOS and the like, in every resolution from ST low on, and was made with SpIDE,
 from the [spasm](https://github.com/FrankBRetro/spasm) project.
 
 ![FDraw with a chart from FSheet](docs/fdraw.png)
@@ -18,6 +18,8 @@ from the [spasm](https://github.com/FrankBRetro/spasm) project.
 
 The lower part of the *Tools* window has the colours of lines and insides, patterns, widths, dashes, arrows and the size of texts, for what is chosen and for what
 comes next. The arrow keys move what is chosen by one step of the grid, with Shift by a tenth of a millimetre.
+
+*View > Tools* hides that window, which makes room in ST low, and *View > Theme* has other colours and buttons.
 
 *Arrange* brings things to the front, groups, aligns, turns and mirrors them. *Undo* goes back twelve steps. Everything snaps to a grid of 5 mm; *Paper and grid*
 and the *View* menu change that.

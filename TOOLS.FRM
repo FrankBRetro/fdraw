@@ -1,6 +1,6 @@
 ; SpIDE form
 form tools "Tools" window 136 332 remember tool frame=title,close done=on_tools_done
-toolbar what 4 4 128 56 "=SEL.IMG?\n=LIN.IMG?\n=BOX.IMG?\n=RBX.IMG?\n=OVL.IMG?\n=PLY.IMG?\n=FRE.IMG?\n=ABC.IMG?" click=on_tool
+toolbar what 4 4 128 56 "=SEL.IMG ~Choose?\n=LIN.IMG ~Line?\n=BOX.IMG ~Box?\n=RBX.IMG ~Round box?\n=OVL.IMG ~Oval?\n=PLY.IMG ~Polygon?\n=FRE.IMG ~Freehand?\n=ABC.IMG ~Text?" click=on_tool
 label l1 4 64 128 16 "Lines:"
 canvas lines 4 80 128 36 "" draw=colours_draw click=colours_click
 label l2 4 120 128 16 "Inside:"
