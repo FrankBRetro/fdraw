@@ -1,0 +1,73 @@
+; FDraw is a SpIDE project
+project "FDraw"
+version "1.0"
+type c
+forms 1
+kind documents
+multitask 1
+file "PAGE.FRM"
+file "TOOLS.FRM"
+file "PAPER.FRM"
+file "ABOUT.FRM"
+file "MAIN.C"
+file "OBJECTS.C"
+file "VIEW.C"
+file "FILES.C"
+file "PDF.C"
+file "PORT.C"
+menu "File"
+ item "New\t^N" click=doc_menu_new
+ item "Open...\t^O" click=doc_menu_open
+ line
+ item "Save\t^S" click=doc_menu_save
+ item "Save as...\t^M" click=doc_menu_save_as
+ item "Export..." click=m_export
+ line
+ item "Paper and grid..." click=m_paper
+ line
+ item "Close\t^U" click=doc_menu_close
+ item "Quit\t^Q" click=app_quit
+menu "Edit"
+ item "Undo\t^Z" click=m_undo
+ item "Redo\t^Y" click=m_redo
+ line
+ item "Cut\t^X" click=m_cut
+ item "Copy\t^C" click=m_copy
+ item "Paste\t^V" click=m_paste
+ item "Twice\t^T" click=m_twice
+ item "Delete\tDel" click=m_delete
+ line
+ item "Choose all\t^A" click=m_all
+ item "Change text...\t^E" click=m_text
+menu "Arrange"
+ item "To the front\t^F" click=m_front
+ item "To the back\t^B" click=m_back
+ line
+ item "Group\t^G" click=m_group
+ item "Take apart\t^P" click=m_ungroup
+ line
+ item "Left edges" click=m_align
+ item "Middles" click=m_align
+ item "Right edges" click=m_align
+ item "Tops" click=m_align
+ item "Middle heights" click=m_align
+ item "Bottoms" click=m_align
+ line
+ item "Turn\t^R" click=m_turn
+ item "Mirror" click=m_mirror
+ item "Upside down" click=m_flip
+menu "View"
+ item "Half size" click=m_zoom
+ item "Real size\t^K" click=m_zoom
+ item "Twice the size\t^L" click=m_zoom
+ item "Four times" click=m_zoom
+ item "Whole page\t^J" click=m_whole
+ line
+ item "Snap to the grid" checked click=m_snap
+ item "Show the grid" click=m_grid
+ line
+ item "Tools" checked click=m_tools
+menu "Window"
+ item "Next\t^W" click=win_menu_next
+ item "Tile" click=win_menu_tile
+ item "Cascade" click=win_menu_cascade
