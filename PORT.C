@@ -230,6 +230,10 @@ static long command(char *cmd, char *arg)
         q = as_text(d, 0, &size);
         i = *arg && q && file_write(arg, q, size);
         free(q);
+        if (i)
+        {
+            doc_saved(f, arg);
+        }
         return i ? STREX_OK : strex_fail("The file can't be written.");
     }
     if (is(cmd, "EXPORT"))
